@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뷰티상품 마케팅 · 美妆产品营销 | BONYEON L</title>
+<meta name="description" content="중국 뷰티시장을 직접 조사하며 마케팅 개념을 배우는 2주 10회 집중 강의 (중국인 석사과정, 한중 이중언어)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf8f6;--surface:#fff;--ink:#231d20;--mute:#6e6468;--line:rgba(35,29,32,.1);--blush:#f5e1db;--blush2:#ecc7bd;--mint:#3f8f7e;--mintl:#dcefe8;--rose:#b4536c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Outfit","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+.zh{font-family:"Noto Sans SC","Outfit",sans-serif;color:var(--mute);font-weight:300;word-break:normal}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.chapter{padding:clamp(72px,10vw,140px) 0}
+h2{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.12;font-weight:500;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2 + .zh{display:block;font-size:clamp(1rem,1.4vw,1.2rem);margin-bottom:18px}
+h3{font-size:1.25rem;font-weight:500;margin:0;line-height:1.3}
+.lead{font-size:clamp(1.02rem,1.3vw,1.15rem);color:var(--mute);max-width:64ch}
+.lead .zh{display:block;margin-top:4px;font-size:.95em}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:7px 7px 7px 20px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(120,70,80,.35);width:max-content;max-width:calc(100% - 24px)}
+.brand{font-weight:600;letter-spacing:.02em;white-space:nowrap;margin-right:12px;text-decoration:none}
+.brand span{color:var(--mint);font-weight:400;margin-left:6px;font-family:"Noto Sans SC"}
+.nav .links{display:flex;gap:2px}
+.nav .links a{padding:10px 13px;border-radius:999px;text-decoration:none;font-size:.9rem;color:var(--mute);transition:color .3s,background .3s;white-space:nowrap}
+.nav .links a:hover{color:var(--ink);background:var(--blush)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:500 .95rem "Outfit","Noto Sans KR",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#3a3034}
+.btn-ghost{background:rgba(255,255,255,.7);border-color:rgba(35,29,32,.2)}
+.btn-ghost:hover{background:#fff}
+.nav .btn{min-height:42px;padding:0 18px;font-size:.88rem}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:170px 0 100px;background:radial-gradient(ellipse 55% 50% at 12% 25%,#f8e4de,transparent 70%),radial-gradient(ellipse 45% 45% at 90% 20%,#e1f1eb,transparent 70%),var(--bg)}
+.hero .wrap{position:relative}
+.kicker{display:inline-flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.kicker span{font-size:.86rem;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line)}
+.hero h1{font-size:clamp(2.6rem,6vw,5.4rem);line-height:1.05;font-weight:500;letter-spacing:-.04em;margin:0}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--rose),#d9839a 45%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .h-zh{display:block;font-size:clamp(1.2rem,2.2vw,1.9rem);margin-top:14px;letter-spacing:.06em}
+.hero .lead{margin-top:28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+
+/* method */
+.cycle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;counter-reset:c}
+.cyc{position:relative;border-radius:26px;background:var(--surface);border:1px solid var(--line);padding:28px 26px 26px;box-shadow:0 18px 40px -32px rgba(120,70,80,.45)}
+.cyc .n{font-size:.8rem;font-weight:500;color:var(--mint);letter-spacing:.08em}
+.cyc h3{margin-top:10px}
+.cyc .zh{display:block;font-size:.88rem;margin:2px 0 10px}
+.cyc p{color:var(--mute);font-size:.95rem}
+.cyc:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--rose);font-size:.9rem;z-index:2}
+.day{margin-top:44px}
+.day h3{font-size:1.05rem}
+.bar{display:flex;margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.seg{padding:14px 12px;font-size:.84rem;line-height:1.35;border-right:1px solid var(--line)}
+.seg:last-child{border-right:0}
+.seg b{display:block;font-weight:500;font-size:.92rem}
+.seg .zh{display:block;font-size:.78rem}
+.seg small{display:block;color:var(--mute);margin-top:4px}
+.s1{background:#fdf3f0}.s2{background:var(--blush)}.s3{background:var(--mintl)}.s4{background:#f3f0ee}.s5{background:#fbe9e4}.s6{background:#eef7f3}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.stat{border-radius:24px;background:var(--surface);border:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column;gap:6px}
+.stat .v{font-size:clamp(2rem,3.2vw,2.8rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+.stat .v small{font-size:.45em;font-weight:400;color:var(--mute);margin-left:4px}
+.stat .k{font-size:.95rem}
+.stat .zh{font-size:.84rem}
+.stat .src{margin-top:auto;padding-top:10px;font-size:.78rem;color:var(--mute)}
+.stat .src a{color:var(--mint)}
+.note{font-size:.86rem;color:var(--mute);margin-top:18px;max-width:80ch}
+
+/* schedule */
+.weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:44px}
+.wk-h{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.wk-h b{font-size:1.15rem;font-weight:500}
+.wk-h .zh{font-size:.9rem}
+.wk-h .pill{margin-left:auto}
+.ses{border-radius:22px;background:var(--surface);border:1px solid var(--line);margin-bottom:12px;overflow:hidden;transition:box-shadow .3s}
+.ses[open]{box-shadow:0 18px 40px -30px rgba(120,70,80,.5)}
+.ses summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) 24px;gap:14px;align-items:center;padding:18px 20px}
+.ses summary::-webkit-details-marker{display:none}
+.num{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:500;font-size:1.05rem;background:var(--blush)}
+.w2 .num{background:var(--mintl)}
+.ses summary h3{font-size:1.05rem}
+.ses summary .zh{display:block;font-size:.84rem}
+.chev{color:var(--mute);transition:transform .3s}
+.ses[open] .chev{transform:rotate(180deg)}
+.ses .body{padding:0 20px 20px 86px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;font-size:.93rem}
+.row dt{color:var(--mint);font-weight:500;font-size:.84rem;padding-top:2px}
+.row dd{margin:0}
+.row dd .zh{display:block;font-size:.85rem}
+.ses .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(35,29,32,.2);text-decoration:none;font-size:.86rem;background:transparent;white-space:nowrap}
+a.pill:hover{background:var(--blush)}
+.pill.off{opacity:.5;cursor:default;border-style:dashed}
+.tag{display:inline-block;font-size:.76rem;padding:3px 9px;border-radius:999px;background:var(--mintl);color:var(--mint);font-weight:500}
+
+/* teams */
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:44px}
+.team{border-radius:24px;background:var(--surface);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.team::before{content:attr(data-t);position:absolute;right:16px;top:4px;font-size:4.2rem;font-weight:600;color:var(--blush);line-height:1}
+.team h3{position:relative}
+.team .zh{font-size:.86rem}
+.team p{font-size:.9rem;color:var(--mute);position:relative}
+.team .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.shared{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* rules */
+.rules{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);margin-top:44px;align-items:start}
+.rules ol{margin:0;padding-left:1.3em;display:grid;gap:14px}
+.rules li{padding-left:4px}
+.rules li .zh{display:block;font-size:.86rem}
+.fname{margin-top:22px;border-radius:18px;background:var(--ink);color:#fff;padding:18px 20px;font:500 .95rem ui-monospace,Menlo,monospace}
+.fname span{display:block;color:#cbbfbb;font:300 .82rem "Noto Sans KR",sans-serif;margin-bottom:6px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.88rem;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:500;background:#fdf3f0;font-size:.82rem}
+td code{font:500 .85rem ui-monospace,Menlo,monospace;color:var(--rose)}
+td .zh{font-size:.84rem}
+.tblwrap{overflow-x:auto}
+
+/* grading */
+.grade{margin-top:44px;display:grid;gap:12px;max-width:860px}
+.g{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 52px;gap:16px;align-items:center}
+.g .lb{font-size:.95rem}
+.g .lb .zh{display:block;font-size:.82rem}
+.g .track{height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.g .track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blush2),var(--rose))}
+.g.team-g .track i{background:linear-gradient(90deg,#b8ddd1,var(--mint))}
+.g .pc{text-align:right;font-weight:500}
+.legend{display:flex;gap:18px;font-size:.84rem;color:var(--mute);margin-top:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+
+/* consent */
+.consent{border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,#fff,#fdf3f0 60%,#eef7f3);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.consent ul{margin:0;padding-left:1.2em;display:grid;gap:10px;font-size:.95rem}
+.consent li .zh{display:block;font-size:.85rem}
+
+footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--surface)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.small{font-size:.84rem;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .weeks,.rules,.consent{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:820px){.nav .links{display:none}}
+@media(max-width:720px){
+  .cycle{grid-template-columns:minmax(0,1fr)}
+  .cyc:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-13px;transform:translateX(-50%)}
+  .bar{flex-direction:column}
+  .seg{border-right:0;border-bottom:1px solid var(--line);flex:none!important}
+  .g{grid-template-columns:minmax(0,1fr) 52px}.g .track{grid-column:1/-1;grid-row:2}
+  .ses .body{padding:0 18px 18px}
+  .row{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr)}.nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" aria-label="과목 메뉴">
+  <a class="brand" href="/">BONYEON L<span>本然</span></a>
+  <nav class="links">
+    <a href="#method">수업 방식</a>
+    <a href="#market">시장 지표</a>
+    <a href="#schedule">10회 일정</a>
+    <a href="#teams">팀 자료실</a>
+    <a href="#rules">수집 규칙</a>
+    <a href="#grading">평가</a>
+  </nav>
+  <a class="btn btn-dark" href="/">본연 홈</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">
+        <span>중국인 석사과정 · 中国硕士研究生</span>
+        <span>2주 10회 · 회당 3시간</span>
+        <span>한국어 강의 + 중국어 통역 · 韩中双语</span>
+      </div>
+      <h1>뷰티상품 <em>마케팅</em></h1>
+      <span class="h-zh zh">美妆产品营销</span>
+      <p class="lead">중국 뷰티시장을 직접 조사하면서 마케팅 기본 개념을 배우고, 조사 결과로 그 개념이 맞는지 확인합니다. 10회의 조사 결과는 팀별 마케팅 플랜과 연구용 데이터셋으로 정리됩니다.
+        <span class="zh">通过亲自调研中国美妆市场来学习营销基本概念，并用调研结果检验这些概念。十次课的调研成果将整理为各组的营销计划和研究数据集。</span></p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="#schedule">10회 일정 보기 · 查看课程安排</a>
+        <a class="btn btn-ghost" id="hero-book" href="#" target="_blank" rel="noopener">교재 열기 (한국어)</a>
+        <a class="btn btn-ghost" id="hero-book-zh" href="#" target="_blank" rel="noopener">打开教材（中文）</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="method">
+    <div class="wrap">
+      <h2 class="rv">개념을 배우고, 시장에서 확인합니다</h2>
+      <span class="zh rv">学习概念，在市场中验证</span>
+      <p class="lead rv">개념은 외울 대상이 아니라 시장을 조사하는 도구입니다. 매 회차는 같은 세 단계로 진행됩니다.
+        <span class="zh">概念不是背诵的对象，而是调研市场的工具。每次课都按以下三个步骤进行。</span></p>
+      <div class="cycle">
+        <div class="cyc rv"><span class="n">STEP 1</span><h3>개념</h3><span class="zh">概念</span><p>미니강의로 그날의 마케팅 개념을 배웁니다. 교재 단원은 수업 전에 미리 읽어 옵니다.</p></div>
+        <div class="cyc rv"><span class="n">STEP 2</span><h3>조사</h3><span class="zh">调研</span><p>팀별로 그 개념을 이용해 중국 시장 자료를 수집하고 정해진 양식에 기록합니다.</p></div>
+        <div class="cyc rv"><span class="n">STEP 3</span><h3>검증</h3><span class="zh">验证</span><p>조사 결과를 발표하고, 개념이 시장을 얼마나 잘 설명하는지 토론합니다.</p></div>
+      </div>
+
+      <div class="day rv">
+        <h3>하루 수업의 흐름 (180분) <span class="zh">每次课流程（180分钟）</span></h3>
+        <div class="bar" role="list">
+          <div class="seg s1" role="listitem" style="flex:15"><b>오프닝</b><span class="zh">开场</span><small>15분 · 뉴스 브리핑</small></div>
+          <div class="seg s2" role="listitem" style="flex:40"><b>미니강의</b><span class="zh">概念讲解</span><small>40분 · 통역 포함</small></div>
+          <div class="seg s3" role="listitem" style="flex:60"><b>조사 활동</b><span class="zh">小组调研</span><small>60분 · 팀 실습</small></div>
+          <div class="seg s4" role="listitem" style="flex:12"><b>휴식</b><span class="zh">休息</span><small>10분</small></div>
+          <div class="seg s5" role="listitem" style="flex:40"><b>발표·검증</b><span class="zh">汇报与验证</span><small>40분</small></div>
+          <div class="seg s6" role="listitem" style="flex:15"><b>정리</b><span class="zh">总结</span><small>15분 · 로그 제출</small></div>
+        </div>
+        <p class="note">팀 토의와 자료 수집은 중국어로 합니다. 발표는 중국어로 하고, 끝에 한국어 요약을 1분 덧붙입니다. · 小组讨论和资料收集用中文进行；汇报用中文，最后附1分钟韩语总结。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="market" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rv">우리가 출발하는 숫자</h2>
+      <span class="zh rv">我们的出发点：市场基准数据</span>
+      <p class="lead rv">첫 수업에서 함께 확인할 기준 지표입니다. 수업 동안 각 팀은 담당 카테고리에서 이 숫자를 갱신하고 검증합니다.
+        <span class="zh">这是第一次课共同确认的基准指标。课程期间，各组将在负责的品类中更新并验证这些数据。</span></p>
+      <div class="stats">
+        <div class="stat rv"><span class="v">57.37<small>%</small></span><span class="k">국산 브랜드 점유율</span><span class="zh">国货品牌市场份额</span><span class="src">2025년 · <a href="https://www.news.cn/fashion/20260318/1f5f317360924b328fd9c3a74cbf7fb6/c.html" target="_blank" rel="noopener">新华网</a></span></div>
+        <div class="stat rv"><span class="v">4,653<small>억 위안</small></span><span class="k">화장품 소매판매액 (+5.1%)</span><span class="zh">化妆品零售额</span><span class="src">2025년 · 国家统计局 · <a href="https://jingdaily.com/intels/2026-01/20/chinese-cosmetics-retail-grows-5-1-in-2025" target="_blank" rel="noopener">Jing Daily</a></span></div>
+        <div class="stat rv"><span class="v">65.4<small>%</small></span><span class="k">온라인 판매 비중</span><span class="zh">线上销售占比</span><span class="src">2025년 · CAFFCI · <a href="https://www.caixinglobal.com/2026-02-13/in-depth-chinas-beauty-brands-shine-online-as-foreign-rivals-falter-102414490.html" target="_blank" rel="noopener">Caixin</a></span></div>
+        <div class="stat rv"><span class="v">≈57<small>%</small></span><span class="k">온라인 중 라이브커머스 비중</span><span class="zh">直播电商占线上比重</span><span class="src">2026년 상반기 · FBeauty · <a href="https://eu.36kr.com/en/p/3914964819564422" target="_blank" rel="noopener">36Kr</a></span></div>
+      </div>
+      <p class="note rv">국가통계국 소매판매액(일정 규모 이상 기업)과 협회의 전채널 거래액(1.1조 위안)은 측정 범위가 달라 직접 비교하지 않습니다. 이 차이를 판별하는 것이 2회차 과제입니다. · 国家统计局零售额与协会全渠道交易额口径不同，不能直接比较——辨别其差异是第2次课的任务。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="schedule" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rv">10회 일정과 교재</h2>
+      <span class="zh rv">十次课安排与教材</span>
+      <p class="lead rv">회차를 누르면 핵심 개념, 사전과제, 조사 활동, 산출물이 펼쳐집니다. 사전과제는 수업 전날까지 마칩니다.
+        <span class="zh">点击各次课可展开核心概念、课前任务、调研活动和产出物。课前任务请在上课前一天完成。</span></p>
+      <div class="weeks">
+        <div class="w1"><div class="wk-h"><b>1주차 · 시장 분석</b><span class="zh">第一周 · 市场分析</span></div><div id="wk1"></div></div>
+        <div class="w2"><div class="wk-h"><b>2주차 · 전략 수립</b><span class="zh">第二周 · 战略制定</span></div><div id="wk2"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="teams" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rv">팀 자료실</h2>
+      <span class="zh rv">小组资料室</span>
+      <p class="lead rv">조사 결과는 팀 입력 시트의 DS 탭에 바로 기록하고, 화면 캡처는 팀 폴더에 올립니다. 시트와 폴더는 수강생과 교수만 볼 수 있습니다.
+        <span class="zh">调研结果直接记录在小组表格的DS标签页，截图上传至小组文件夹。表格和文件夹仅限选课学生和教授查看。</span></p>
+      <div class="teams" id="teams-list"></div>
+      <div class="shared rv" id="shared"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="rules" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rv">데이터 수집 규칙</h2>
+      <span class="zh rv">数据收集规则</span>
+      <p class="lead rv">수업 자료가 연구 자료로 쓰이려면 모두가 같은 규칙으로 기록해야 합니다.
+        <span class="zh">为使课堂资料能够用于研究，所有人必须按照相同规则记录。</span></p>
+      <div class="rules">
+        <div class="rv">
+          <ol>
+            <li>모든 기록에 수집일과 원본 URL을 적고 화면을 캡처합니다.<span class="zh">每条记录须注明收集日期和原始链接，并截图保存。</span></li>
+            <li>중국어 원문은 그대로 두고, 한국어 번역은 옆 칸에 씁니다.<span class="zh">保留中文原文，韩语译文写在旁边一栏。</span></li>
+            <li>공개 게시물만 수집하고, 작성자 닉네임은 번호로 바꿉니다.<span class="zh">只收集公开内容，作者昵称替换为编号。</span></li>
+            <li>자동 수집 프로그램은 쓰지 않고 직접 기록합니다.<span class="zh">不使用自动爬取程序，手动记录。</span></li>
+            <li>파일 이름은 아래 형식을 따릅니다.<span class="zh">文件名遵循以下格式。</span></li>
+          </ol>
+          <div class="fname"><span>파일 이름 형식 · 文件命名格式</span>팀코드_DS번호_수집일_v버전<br>A_DS4_20261214_v2.xlsx</div>
+        </div>
+        <div class="rv">
+          <div class="tblwrap"><table>
+            <thead><tr><th>코드</th><th>데이터셋 · 数据集</th><th>회차</th></tr></thead>
+            <tbody id="ds-body"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="rv" style="margin-top:44px">
+        <h3>VOC 코딩북 <span class="zh">VOC编码手册</span> <span class="tag">4회차 · 9회차</span></h3>
+        <p class="note" style="margin-top:6px">한 게시물에 코드를 여러 개 붙일 수 있습니다. 두 사람이 따로 코딩한 뒤 결과를 비교합니다. · 一篇笔记可标注多个编码；两人分别编码后比较结果。</p>
+        <div class="tblwrap" style="margin-top:14px"><table>
+          <thead><tr><th>범주 · 类别</th><th>코드</th><th>뜻 · 定义</th><th>예시</th></tr></thead>
+          <tbody id="code-body"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="grading" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rv">평가</h2>
+      <span class="zh rv">成绩评定</span>
+      <p class="lead rv">결과보다 과정에 60%를 둡니다. 매일 기록이 쌓여야 마지막 플랜의 근거가 생기기 때문입니다.
+        <span class="zh">过程占60%。只有每天积累记录，最终计划才有依据。</span></p>
+      <div class="grade" id="grade"></div>
+      <div class="legend"><span><i style="background:var(--rose)"></i>개인 · 个人</span><span><i style="background:var(--mint)"></i>팀 · 小组</span></div>
+      <p class="note">팀 점수는 10회차 동료 평가로 개인별 ±10% 범위에서 조정합니다. · 小组成绩根据第10次课的同伴互评在±10%范围内个别调整。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="consent" style="padding-top:0">
+    <div class="wrap">
+      <div class="consent rv">
+        <div>
+          <h2 style="font-size:clamp(1.6rem,2.6vw,2.2rem)">연구 참여 안내</h2>
+          <span class="zh">研究参与说明</span>
+          <p class="lead" style="margin-top:10px">수업 결과물과 설문은 동의한 학생의 것만 연구에 사용합니다.<span class="zh">课程成果和问卷仅在学生同意的情况下用于研究。</span></p>
+          <div class="ctas" id="survey-btns" style="margin-top:22px"></div>
+        </div>
+        <ul>
+          <li>동의 여부는 성적과 관계없습니다.<span class="zh">是否同意与成绩无关。</span></li>
+          <li>동의서는 조교가 걷고, 성적이 확정된 뒤에 엽니다.<span class="zh">同意书由助教收取，成绩确定后才开封。</span></li>
+          <li>동의하지 않은 학생의 자료는 분석에서 빠집니다.<span class="zh">未同意学生的资料不纳入分析。</span></li>
+          <li>발표 사진·영상은 따로 동의를 받습니다.<span class="zh">汇报照片和视频另行征得同意。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><div style="font-size:1.3rem;font-weight:600">뷰티상품 마케팅 <span class="zh" style="font-size:.9rem">美妆产品营销</span></div>
+      <p class="small" style="margin-top:6px">건양대학교 글로벌의료뷰티학과 이주연 교수 · BONYEON L</p></div>
+    <a class="btn btn-ghost" href="/#works">최종 결과물 제출 · 提交最终成果</a>
+  </div>
+</footer>
+
+<script src="/beauty-product-marketing/course-links.js"></script>
+<script>
+{
+  const L = window.COURSE_LINKS || {};
+  const S = [
+    {t:'뷰티 마케팅의 본질과 중국 시장 지형',z:'美妆营销的本质与中国市场格局',
+     c:'마케팅 개념, 고객가치, 경험재·신뢰재',cz:'营销概念、顾客价值、经验品·信任品',
+     p:'시장 브리프 읽기, 최근 구매한 뷰티 제품의 구매 경로 기록',pz:'阅读市场简报，记录最近购买的美妆产品的购买路径',
+     a:'숫자 맞히기 퀴즈, 팀 구성, 공식 통계로 팩트시트 작성',az:'数据竞猜、组建小组、用官方统计制作事实表',
+     o:'시장 팩트시트',oz:'市场事实表',ds:'DS1'},
+    {t:'거시환경과 규제',z:'宏观环境与法规',
+     c:'PEST, 효능 표방 규제, 등록·비안',cz:'PEST、功效宣称、注册与备案',
+     p:'NMPA 개혁 의견 요약 읽기, 관심 브랜드 광고 문구 3개 수집',pz:'阅读NMPA改革意见摘要，收集3条品牌广告语',
+     a:'PEST 카드 분류, 광고 문구 합법·위법 판정 게임',az:'PEST卡片分类、广告语合规判定游戏',
+     o:'PEST 매트릭스, 문구 판정표',oz:'PEST矩阵、广告语判定表',ds:'DS2'},
+    {t:'산업과 경쟁',z:'行业与竞争',
+     c:'5 Forces, 경쟁자 분석, 포지셔닝 맵',cz:'五力模型、竞争者分析、定位图',
+     p:'티몰·더우인 카테고리 판매 순위 캡처',pz:'截图天猫·抖音品类销售排行',
+     a:'상위 10개 브랜드 정보 입력, 포지셔닝 맵 그리기',az:'录入前10品牌信息，绘制定位图',
+     o:'경쟁 브랜드 DB, 포지셔닝 맵',oz:'竞争品牌数据库、定位图',ds:'DS3'},
+    {t:'중국 뷰티 소비자',z:'中国美妆消费者',
+     c:'구매의사결정과정, 种草–拔草, 관여도',cz:'购买决策过程、种草—拔草、卷入度',
+     p:'샤오홍슈 인기 노트 10건 수집(1인당)',pz:'每人收集10篇小红书热门笔记',
+     a:'코딩북으로 노트 30건 코딩, 두 사람 결과 비교',az:'用编码手册编码30篇笔记，两人比对结果',
+     o:'VOC 코딩시트',oz:'VOC编码表',ds:'DS4'},
+    {t:'시장조사 방법론과 중간 브리프',z:'市场调研方法与中期简报',
+     c:'1차·2차 자료, 설문 설계, 표본, 척도',cz:'一手·二手资料、问卷设计、样本、量表',
+     p:'1~4회 결과로 팀 가설 2개 작성',pz:'根据第1–4次课成果写出2个小组假设',
+     a:'问卷星로 설문 설계·실시, 중간 브리프 발표',az:'用问卷星设计并发放问卷，中期简报汇报',
+     o:'설문 원자료, 중간 브리프',oz:'问卷原始数据、中期简报',ds:'DS5'},
+    {t:'세분화·표적화·포지셔닝',z:'市场细分、目标市场与定位',
+     c:'STP, 페르소나, 포지셔닝 문장',cz:'STP、用户画像、定位陈述',
+     p:'DS4·DS5 결과 1쪽 요약',pz:'DS4·DS5结果一页摘要',
+     a:'세분시장 3개 도출, 페르소나 갤러리 워크',az:'得出3个细分市场，画像画廊漫步',
+     o:'페르소나 3종, 포지셔닝 문장',oz:'3个用户画像、定位陈述',ds:''},
+    {t:'제품과 브랜드',z:'产品与品牌',
+     c:'제품 수준, 브랜드 자산(CBBE), 국조(国潮)',cz:'产品层次、品牌资产（CBBE）、国潮',
+     p:'담당 브랜드 공식 계정·상세페이지·신제품 수집',pz:'收集负责品牌的官方账号、详情页、新品',
+     a:'브랜드 해부 카드 작성, CBBE에 근거 배치',az:'制作品牌解析卡，将依据对应到CBBE',
+     o:'브랜드 케이스 분석표',oz:'品牌案例分析表',ds:'DS6'},
+    {t:'가격과 유통',z:'价格与渠道',
+     c:'가격 전략, 옴니채널, 라이브커머스',cz:'定价策略、全渠道、直播电商',
+     p:'담당 브랜드 대표 제품 2개 선정',pz:'选定负责品牌的2款代表产品',
+     a:'같은 제품의 플랫폼별 실구매가 비교, 라이브 방송 관찰',az:'比较同一产品各平台实付价，观察直播',
+     o:'가격·채널 맵, 라이브 관찰 기록',oz:'价格·渠道图、直播观察记录',ds:'DS7'},
+    {t:'통합 마케팅 커뮤니케이션',z:'整合营销传播',
+     c:'IMC, KOL·KOC, 성과지표(KPI)',cz:'IMC、KOL·KOC、关键绩效指标',
+     p:'담당 카테고리 성공 캠페인 사례 1개 수집',pz:'收集1个负责品类的成功营销案例',
+     a:'샤오홍슈 노트·더우인 숏폼 기획, KPI 설계',az:'策划小红书笔记与抖音短视频，设计KPI',
+     o:'캠페인 기획안',oz:'营销活动方案',ds:'DS8'},
+    {t:'마케팅 플랜 통합과 최종 발표',z:'营销计划整合与最终汇报',
+     c:'마케팅 플랜 구조, 근거 기반 의사결정',cz:'营销计划结构、基于证据的决策',
+     p:'마케팅 플랜 초안, 데이터셋 정리본',pz:'营销计划初稿、数据集整理版',
+     a:'근거 감사(출처 없는 주장 삭제), 데이터셋 정제, 최종 발표',az:'证据审核（删除无出处的主张）、数据集清理、最终汇报',
+     o:'최종 마케팅 플랜, 통합 데이터셋, 성찰 에세이',oz:'最终营销计划、整合数据集、反思文章',ds:'전체'}
+  ];
+  const DS = [
+    ['DS1','시장 팩트시트','市场事实表','1'],['DS2','규제·광고 문구 판정표','法规·广告语判定表','2'],
+    ['DS3','경쟁 브랜드 DB','竞争品牌数据库','3'],['DS4','VOC 코딩시트','VOC编码表','4'],
+    ['DS5','설문 원자료','问卷原始数据','5'],['DS6','브랜드 케이스 분석표','品牌案例分析表','7'],
+    ['DS7','가격·채널 실측표','价格·渠道实测表','8'],['DS8','캠페인 콘텐츠 수집표','营销内容收集表','9']
+  ];
+  const CODES = [
+    ['효능 근거 · 功效依据','E1','성분 · 成分','含5%烟酰胺'],['','E2','체감 효과 · 使用感受','用了两周毛孔变小'],['','E3','전문가·인증 · 专家/认证','皮肤科医生推荐'],
+    ['정서가치 · 情绪价值','M1','기분·위로 · 情绪抚慰','闻着很治愈'],['','M2','정체성·표현 · 身份表达','很有自己的风格'],['','M3','심미·패키지 · 审美/包装','包装太好看了'],
+    ['경제성 · 经济性','P1','가격·가성비 · 性价比','性价比很高'],['','P2','프로모션 · 促销','直播间买一送一'],
+    ['신뢰·위험 · 信任/风险','R1','부작용·불만 · 不良反应','用了过敏'],
+    ['원산지 · 原产地','C1','국산·국조 · 国货','支持国货'],['','C2','한국·외국 · 韩国/外国','韩国的牌子']
+  ];
+  const TEAMS = [
+    ['A','기능성·더마 스킨케어','功效护肤','성분·임상 근거가 구매를 이끄는 영역'],
+    ['B','색조','彩妆','트렌드 주기가 빠르고 국산 브랜드가 강한 영역'],
+    ['C','향수·감성 뷰티','香水与情绪美妆','가장 빠르게 성장하는 하위 카테고리'],
+    ['D','남성 그루밍','男士理容','더우인을 중심으로 성장하는 신규 수요'],
+    ['E','신흥 영역 (팀 선정)','新兴品类（自选）','선케어·두피·바디 등에서 팀이 선택']
+  ];
+  const GRADE = [
+    ['참여·뉴스 브리핑','参与·新闻简报',10,0],['데일리 리서치 로그','每日调研日志',20,0],
+    ['중간 리서치 브리프','中期调研简报',20,1],['최종 마케팅 플랜','最终营销计划',30,1],
+    ['데이터셋 품질','数据集质量',10,1],['개인 성찰 에세이','个人反思文章',10,0]
+  ];
+
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const link = (url, ko, zh) => url
+    ? `<a class="pill" href="${esc(url)}" target="_blank" rel="noopener">${ko} · ${zh} ↗</a>`
+    : `<span class="pill off" title="링크 준비 중 · 链接准备中">${ko} · 준비 중</span>`;
+  const base = (L.textbook || '').replace(/\/?$/, '/');
+  const nn = i => String(i + 1).padStart(2, '0');
+  const book = (i, lang) => (lang === 'ko' && L.sessions && L.sessions[i]) || (L.textbook ? `${base}${lang}/session${nn(i)}/` : '');
+
+  if (L.textbook) {
+    document.getElementById('hero-book').href = base + 'ko/';
+    document.getElementById('hero-book-zh').href = base + 'zh/';
+  } else { document.getElementById('hero-book').remove(); document.getElementById('hero-book-zh').remove(); }
+
+  S.forEach((s, i) => {
+    const d = el('details', 'ses rv');
+    if (i === 0) d.open = true;
+    d.innerHTML = `<summary><span class="num">${i + 1}</span><span><h3>${s.t}</h3><span class="zh">${s.z}</span></span><span class="chev" aria-hidden="true">⌄</span></summary>
+      <dl class="body">
+        <div class="row"><dt>핵심 개념</dt><dd>${s.c}<span class="zh">${s.cz}</span></dd></div>
+        <div class="row"><dt>사전과제</dt><dd>${s.p}<span class="zh">${s.pz}</span></dd></div>
+        <div class="row"><dt>조사 활동</dt><dd>${s.a}<span class="zh">${s.az}</span></dd></div>
+        <div class="row"><dt>산출물</dt><dd>${s.o}${s.ds ? ` <span class="tag">${s.ds}</span>` : ''}<span class="zh">${s.oz}</span></dd></div>
+        <div class="acts">${link(book(i, 'ko'), (i + 1) + '회차 교재', '韩语')}${link(book(i, 'zh'), '中文教材', '中文')}</div>
+      </dl>`;
+    document.getElementById(i < 5 ? 'wk1' : 'wk2').append(d);
+  });
+
+  const T = L.teams || {};
+  for (const [k, ko, zh, p] of TEAMS) {
+    const c = el('div', 'team rv'); c.dataset.t = k;
+    const t = T[k] || {};
+    c.innerHTML = `<h3>${k}팀 · ${ko}</h3><span class="zh">${zh}</span><p>${p}</p>
+      <div class="acts">${link(t.sheet, '입력 시트', '表格')}${link(t.folder, '캡처 폴더', '文件夹')}</div>`;
+    document.getElementById('teams-list').append(c);
+  }
+  document.getElementById('shared').innerHTML = link(L.worksheets, '한중 활동지·양식', '中韩活动单');
+
+  document.getElementById('ds-body').innerHTML = DS.map(r => `<tr><td><code>${r[0]}</code></td><td>${r[1]}<br><span class="zh">${r[2]}</span></td><td>${r[3]}회</td></tr>`).join('');
+  document.getElementById('code-body').innerHTML = CODES.map(r => `<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td class="zh">「${r[3]}」</td></tr>`).join('');
+  document.getElementById('grade').innerHTML = GRADE.map(g => `<div class="g rv${g[3] ? ' team-g' : ''}"><span class="lb">${g[0]}<span class="zh">${g[1]}</span></span><span class="track"><i style="width:${g[2] / 30 * 100}%"></i></span><span class="pc">${g[2]}%</span></div>`).join('');
+  document.getElementById('survey-btns').innerHTML = link(L.preSurvey, '사전 설문 (1회차)', '课前问卷') + link(L.postSurvey, '사후 설문 (10회차)', '课后问卷');
+
+  const items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(n => io.observe(n));
+  } else items.forEach(n => n.classList.add('in'));
+}
+</script>
+</body>
+</html>
