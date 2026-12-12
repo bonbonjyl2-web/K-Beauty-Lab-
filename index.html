@@ -333,6 +333,8 @@ html:not([lang^=zh]) body{word-break:keep-all;overflow-wrap:break-word}
       <div class="tabs" role="tablist" aria-label="과목">
         <button class="tab" type="button" role="tab" id="tab-mkt" data-c="mkt" aria-selected="true" data-i="c.mkt">화장품 마케팅</button>
         <button class="tab" type="button" role="tab" id="tab-med" data-c="med" aria-selected="false" data-i="c.med">글로벌의료뷰티컨텐츠</button>
+        <button class="tab" type="button" role="tab" id="tab-bpm" data-c="bpm" aria-selected="false" data-i="c.bpm">뷰티상품 마케팅</button>
+        <button class="tab" type="button" role="tab" id="tab-mks" data-c="mks" aria-selected="false" data-i="c.mks">메이크업 세미나</button>
       </div>
 
       <div class="submit-box">
@@ -438,7 +440,7 @@ html:not([lang^=zh]) body{word-break:keep-all;overflow-wrap:break-word}
       'r.2.t':'피부과 연계','r.2.p':'의료뷰티 콘텐츠와 고객 경험 설계를 함께 만듭니다.',
       'r.3.t':'화장품 큐레이션','r.3.p':'데이터와 연구에 근거한 화장품 추천과 판매를 준비합니다.',
       'w.h2a':'학생 기획서','w.h2b':'영상 과제','w.lead':'수업에서 만든 기획서와 영상을 이곳에 올리고 함께 봅니다.','w.list':'제출된 과제',
-      'c.mkt':'화장품 마케팅','c.med':'글로벌의료뷰티컨텐츠',
+      'c.mkt':'화장품 마케팅','c.med':'글로벌의료뷰티컨텐츠','c.bpm':'뷰티상품 마케팅','c.mks':'메이크업 세미나',
       'f.name':'이름','f.no':'학번','f.title':'과제 제목','f.desc':'한 줄 소개','f.plan':'기획서 PDF','f.video':'영상 파일','f.link':'영상 링크 (선택)',
       'f.linkPh':'https://youtu.be/… 또는 구글 드라이브 링크','f.submit':'과제 제출',
       'now':'{c} 과제 제출','count':'{n}건',
@@ -491,7 +493,7 @@ html:not([lang^=zh]) body{word-break:keep-all;overflow-wrap:break-word}
       'r.2.t':'皮肤科合作','r.2.p':'共同打造医疗美容内容与顾客体验设计。',
       'r.3.t':'化妆品精选','r.3.p':'正在筹备基于数据与研究的化妆品推荐与销售。',
       'w.h2a':'学生策划书','w.h2b':'视频作业','w.lead':'在这里上传并分享课堂中完成的策划书与视频作业。','w.list':'已提交作业',
-      'c.mkt':'化妆品营销','c.med':'全球医疗美容内容',
+      'c.mkt':'化妆品营销','c.med':'全球医疗美容内容','c.bpm':'美妆产品营销','c.mks':'彩妆研讨课',
       'f.name':'姓名','f.no':'学号','f.title':'作业题目','f.desc':'简介','f.plan':'策划书 PDF','f.video':'视频文件','f.link':'视频链接（选填）',
       'f.linkPh':'https://youtu.be/… 或 Google 云端硬盘链接','f.submit':'提交作业',
       'now':'{c} 作业提交','count':'{n} 份',
@@ -544,7 +546,7 @@ html:not([lang^=zh]) body{word-break:keep-all;overflow-wrap:break-word}
       'r.2.t':'Dermatology partnerships','r.2.p':'Medical beauty content and patient experience design, built together.',
       'r.3.t':'Cosmetics curation','r.3.p':'Research-backed cosmetics recommendations and sales, in preparation.',
       'w.h2a':'Student proposals','w.h2b':'and video projects','w.lead':'Upload and share the proposals and videos made in class.','w.list':'Submitted work',
-      'c.mkt':'Cosmetics Marketing','c.med':'Global Medical Beauty Content',
+      'c.mkt':'Cosmetics Marketing','c.med':'Global Medical Beauty Content','c.bpm':'Beauty Product Marketing','c.mks':'Makeup Seminar',
       'f.name':'Name','f.no':'Student ID','f.title':'Project title','f.desc':'One-line summary','f.plan':'Proposal PDF','f.video':'Video file','f.link':'Video link (optional)',
       'f.linkPh':'https://youtu.be/… or a Google Drive link','f.submit':'Submit',
       'now':'Submit for {c}','count':'{n} items',
@@ -638,7 +640,10 @@ html:not([lang^=zh]) body{word-break:keep-all;overflow-wrap:break-word}
   const okUrl = u => typeof u === 'string' && u.startsWith('https://');
   let cur = 'mkt', ADMIN = '';
   try { ADMIN = sessionStorage.getItem('kbl-admin') || ''; } catch (e) {}
-  const data = {mkt: null, med: null}, state = {mkt: 'loading', med: 'loading'};
+  const CIDS = ['mkt', 'med', 'bpm', 'mks'];
+  const data = {}, state = {};
+  CIDS.forEach(c => { data[c] = null; state[c] = 'loading'; });
+  const loadAll = () => CIDS.forEach(load);
   let lastKey = '';
 
   function fileHint(kind) {
@@ -694,7 +699,7 @@ html:not([lang^=zh]) body{word-break:keep-all;overflow-wrap:break-word}
     tb.addEventListener('click', () => select(tb.dataset.c));
     tb.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const n = tb.dataset.c === 'mkt' ? 'med' : 'mkt'; select(n); $('tab-' + n).focus();
+      const i = CIDS.indexOf(tb.dataset.c), n = CIDS[(i + (e.key === 'ArrowRight' ? 1 : CIDS.length - 1)) % CIDS.length]; select(n); $('tab-' + n).focus();
     });
   }
   listeners.push(() => {
@@ -756,7 +761,7 @@ html:not([lang^=zh]) body{word-break:keep-all;overflow-wrap:break-word}
   });
 
   $('adm-open').addEventListener('click', () => {
-    if (ADMIN) { ADMIN = ''; try { sessionStorage.removeItem('kbl-admin'); } catch (e) {} $('adm-open').textContent = t('adm.open'); $('adm-msg').textContent = ''; load('mkt'); load('med'); return; }
+    if (ADMIN) { ADMIN = ''; try { sessionStorage.removeItem('kbl-admin'); } catch (e) {} $('adm-open').textContent = t('adm.open'); $('adm-msg').textContent = ''; loadAll(); return; }
     const f = $('adm-form'); f.hidden = !f.hidden; if (!f.hidden) $('adm-pw').focus();
   });
   $('adm-form').addEventListener('submit', async e => {
@@ -769,14 +774,17 @@ html:not([lang^=zh]) body{word-break:keep-all;overflow-wrap:break-word}
       ADMIN = pw; try { sessionStorage.setItem('kbl-admin', pw); } catch (x) {}
       $('adm-pw').value = ''; $('adm-form').hidden = true;
       $('adm-msg').textContent = t('adm.on'); $('adm-open').textContent = t('adm.off');
-      load('mkt'); load('med');
+      loadAll();
     } catch (x) { $('adm-msg').textContent = t('loadErr'); }
   });
 
   applyLang(LANG);
-  select('mkt');
+  // ?course=bpm 처럼 주소에 과목을 붙이면 그 탭이 먼저 열린다
+  let first = 'mkt';
+  try { const q = new URLSearchParams(location.search).get('course'); if (CIDS.includes(q)) first = q; } catch (e) {}
+  select(first);
   if (ADMIN) $('adm-open').textContent = t('adm.off');
-  load('mkt'); load('med');
+  loadAll();
 
   /* ---------- motion ---------- */
   if (window.gsap && window.ScrollTrigger) {

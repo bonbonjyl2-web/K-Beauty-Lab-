@@ -7,7 +7,7 @@ export async function POST(request) {
   let b;
   try { b = await request.json(); } catch { return json({ error: 'bad_request' }, 400); }
   const id = String(b.id || '');
-  if (!/^meta\/(mkt|med)\/[\w.-]+\.json$/.test(id)) return json({ error: 'bad_request' }, 400);
+  if (!/^meta\/(mkt|med|bpm|mks)\/[\w.-]+\.json$/.test(id)) return json({ error: 'bad_request' }, 400);
   const { blobs } = await list({ prefix: id, limit: 1 });
   const meta = blobs.find(x => x.pathname === id);
   if (!meta) return json({ ok: true });
