@@ -1,4 +1,4 @@
-export const COURSES = ['mkt', 'med', 'bpm'];
+export const COURSES = ['mkt', 'med', 'bpm', 'mks'];
 export const isBlobUrl = u => {
   try { const x = new URL(u); return x.protocol === 'https:' && x.hostname.endsWith('.public.blob.vercel-storage.com'); }
   catch { return false; }
